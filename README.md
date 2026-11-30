@@ -138,3 +138,12 @@ Desenvolvido por [@erikasrcastro](https://github.com/erikasrcastro).
 **Tecnologia, simbolismo e autoconhecimento.**
 
 </div>
+
+## Biblioteca pública e recursos para agentes
+
+- [53 interpretações e 371 exemplos](https://erikasrcastro.github.io/numerologia-cabalistica/significado-dos-numeros/)
+- [Documentação para agentes](https://erikasrcastro.github.io/numerologia-cabalistica/agentes/)
+- [Manifesto](dados/manifest.json), [interpretações JSON](dados/interpretacoes.json) e [módulo local](dados/calculadora.mjs)
+- [SEO e Search Console](SEO.md) · [AdSense e consentimento](ADSENSE.md)
+
+O módulo local reaproveita as funções matemáticas da interface. A biblioteca funciona sem JavaScript, e os cálculos não exigem backend nem envio de nome ou data a um serviço remoto.
