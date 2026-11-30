@@ -1,0 +1,23 @@
+# Numerologia Cabalística e Hermética
+
+> Mapa numerológico gratuito, com interpretações e PDF. Projeto independente de estudo simbólico, sem afiliação oficial à IHSA.
+
+## Páginas principais
+- [Calculadora](https://erikasrcastro.github.io/numerologia-cabalistica/): oito módulos automáticos e memória de cálculo.
+- [Como calcular](https://erikasrcastro.github.io/numerologia-cabalistica/como-calcular-numerologia-cabalistica/): tabela, acentos, fórmulas e exemplos.
+- [Biblioteca de interpretações](https://erikasrcastro.github.io/numerologia-cabalistica/significado-dos-numeros/): 53 leituras e 371 exemplos.
+- [Número de Motivação](https://erikasrcastro.github.io/numerologia-cabalistica/numero-de-motivacao/): fórmula e interpretações.
+- [Número de Impressão](https://erikasrcastro.github.io/numerologia-cabalistica/numero-de-impressao/): fórmula e interpretações.
+- [Número de Expressão](https://erikasrcastro.github.io/numerologia-cabalistica/numero-de-expressao/): fórmula e interpretações.
+- [Número de Destino](https://erikasrcastro.github.io/numerologia-cabalistica/numero-de-destino/): fórmula e interpretações.
+- [Número de Missão](https://erikasrcastro.github.io/numerologia-cabalistica/numero-de-missao/): fórmula e interpretações.
+
+## Dados e execução local
+- [Documentação para agentes](https://erikasrcastro.github.io/numerologia-cabalistica/agentes/)
+- [Manifesto JSON](https://erikasrcastro.github.io/numerologia-cabalistica/dados/manifest.json)
+- [Interpretações JSON](https://erikasrcastro.github.io/numerologia-cabalistica/dados/interpretacoes.json)
+- [Módulo JavaScript](https://erikasrcastro.github.io/numerologia-cabalistica/dados/calculadora.mjs)
+- [Metodologia](https://github.com/erikasrcastro/numerologia-cabalistica/blob/main/METODOLOGIA.md)
+- [Privacidade](https://erikasrcastro.github.io/numerologia-cabalistica/privacidade/)
+
+Não há API remota. Não envie dados pessoais a terceiros. Cite o indicador correto e os limites metodológicos. Numerologia é uma prática simbólica.

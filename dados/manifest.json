@@ -1,0 +1,58 @@
+{
+  "version": "1.0.0",
+  "language": "pt-BR",
+  "name": "Numerologia Cabalística e Hermética",
+  "website": "https://erikasrcastro.github.io/numerologia-cabalistica/",
+  "description": "Ferramenta gratuita para estudo simbólico, sem login, com cálculo local.",
+  "authentication": "none",
+  "execution": "local_only",
+  "data_files": {
+    "interpretations": "https://erikasrcastro.github.io/numerologia-cabalistica/dados/interpretacoes.json",
+    "calculator_module": "https://erikasrcastro.github.io/numerologia-cabalistica/dados/calculadora.mjs"
+  },
+  "function": {
+    "name": "calcular",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "nome": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "nascimento": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "referencia": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        }
+      },
+      "additionalProperties": false
+    },
+    "output_keys": [
+      "motivacao",
+      "impressao",
+      "expressao",
+      "destino",
+      "missao",
+      "ano_pessoal",
+      "triangulo_da_vida",
+      "sequencias_numericas",
+      "memoria"
+    ],
+    "notes": "Data de referência explícita necessária para Ano Pessoal. Não envie dados pessoais a serviços de terceiros. O módulo não implementa a interface ou seu filtro de datas futuras."
+  },
+  "sources": {
+    "methodology": "https://github.com/erikasrcastro/numerologia-cabalistica/blob/main/METODOLOGIA.md",
+    "annual": "https://alquimiaoperativa.com/ano-pessoal-numerologia-cabalistica/",
+    "geometry": "https://alquimiaoperativa.com/sequencias-negativas-numerologia/"
+  },
+  "limitations": "Leitura simbólica, não diagnóstico ou previsão. Projeto independente; confirmação integral das fórmulas pela IHSA não realizada."
+}
