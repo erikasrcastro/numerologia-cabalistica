@@ -293,9 +293,10 @@ export async function createStory(numbers,selected){
  ctx.strokeStyle=gold;ctx.lineWidth=2;ctx.strokeRect(55,180,970,1560);ctx.strokeRect(68,193,944,1534);
  txt("NUMEROLOGIA CABALÍSTICA",540,258,28,gold,"sans-serif","600");
  txt("Meu mapa · Uma leitura simbólica",540,311,30,cream,"sans-serif");
- const cx=540,cy=457;ctx.globalAlpha=.75;for(const r of [100,85,62]){ctx.beginPath();ctx.arc(cx,cy,r,0,2*Math.PI);ctx.stroke();}for(const a of [0,Math.PI]){ctx.beginPath();for(let i=0;i<3;i++){const t=-Math.PI/2+a+i*2*Math.PI/3;const x=cx+94*Math.cos(t),y=cy+94*Math.sin(t);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.closePath();ctx.stroke();}ctx.globalAlpha=1;ctx.fillStyle=deep;ctx.beginPath();ctx.arc(cx,cy,44,0,2*Math.PI);ctx.fill();ctx.stroke();txt(String(content.number),cx,cy+2,61);
- txt(content.label.toUpperCase()+" "+content.number,540,595,29,gold,"sans-serif","600");
- const titleEnd=block(content.title,632,800,66,48,2,cream);
+ // Decorative seal only: the numerical result never appears in the exported image.
+ const cx=540,cy=415;ctx.globalAlpha=.75;for(const r of [68,57,42]){ctx.beginPath();ctx.arc(cx,cy,r,0,2*Math.PI);ctx.stroke();}for(const a of [0,Math.PI]){ctx.beginPath();for(let i=0;i<3;i++){const t=-Math.PI/2+a+i*2*Math.PI/3;const x=cx+64*Math.cos(t),y=cy+64*Math.sin(t);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.closePath();ctx.stroke();}ctx.globalAlpha=1;
+ txt(content.label.toUpperCase(),540,535,28,gold,"sans-serif","600");
+ const titleEnd=block(content.title,580,820,88,52,3,cream,"Georgia","400",1.18,280);
  ctx.strokeStyle=gold;line(420,titleEnd+28,660,titleEnd+28);
  txt("“",540,titleEnd+70,76,gold);
  const phraseTop=titleEnd+102; const phraseEnd=block(content.phrase,phraseTop,800,48,28,5,cream,"Georgia","400",1.25,1125-phraseTop);
