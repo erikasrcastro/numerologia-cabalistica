@@ -41,6 +41,11 @@ A proposta é combinar profundidade de leitura, simplicidade de uso e transparê
 - Interface responsiva, seleção de análises e memória de cálculo.
 - Relatórios completos ou resumidos, preparados para papel A4 e PDF.
 
+## Acesso online
+
+- [Calculadora de numerologia cabalística gratuita](https://erikasrcastro.github.io/numerologia-cabalistica/)
+- [Como calcular numerologia cabalística: tabela e passo a passo](https://erikasrcastro.github.io/numerologia-cabalistica/como-calcular-numerologia-cabalistica/)
+
 ## Como utilizar
 
 ### Pelo navegador
@@ -89,6 +94,8 @@ numerologia-cabalistica/
 ├── index.html                  # Aplicação web autossuficiente
 ├── numerologia_referencia.py   # Implementação de referência
 ├── METODOLOGIA.md              # Fórmulas, fontes e limitações
+├── como-calcular-numerologia-cabalistica/ # Guia estático
+├── sitemap.xml                # URLs para indexação
 ├── README.md                  # Guia do projeto
 └── .gitignore                 # Arquivos locais excluídos
 ```
@@ -110,7 +117,7 @@ Referências públicas:
 
 ## Publicação estática
 
-O projeto é compatível com GitHub Pages. Para publicar uma demonstração, configure **Settings → Pages → Deploy from a branch → main → / (root)**. A URL será informada pelo GitHub após a implantação.
+O GitHub Pages está habilitado para este repositório. A aplicação e o guia são páginas estáticas, com URLs canônicas, metadados de busca e compartilhamento, dados estruturados e [sitemap.xml](sitemap.xml). A publicação de cada commit depende da implantação do GitHub Pages.
 
 ## Contribuições
 
