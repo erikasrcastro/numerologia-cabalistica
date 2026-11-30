@@ -8,7 +8,7 @@
   if (path===null || !Object.hasOwn(pages,path)) return;
   const page = pages[path], locationSafe = location.origin+BASE+path;
   let active = false, started = false, memorySeen = false, choice = null, pref = null;
-  const allowed = new Set(["page_view","map_generated","interpretation_viewed","print_requested","calculation_viewed","library_viewed","agent_docs_viewed","guide_viewed","share_requested"]);
+  const allowed = new Set(["page_view","map_generated","interpretation_viewed","print_requested","calculation_viewed","library_viewed","agent_docs_viewed","guide_viewed","share_requested","story_requested","story_download_requested","story_share_requested"]);
   const groups = new Set(["todos","motivacao","impressao","expressao","destino","missao"]);
   try { pref = JSON.parse(localStorage.getItem(KEY)); if(pref && Date.now()<pref.expires && ["allow","deny"].includes(pref.value)) choice=pref.value; } catch (_) {}
   window["ga-disable-"+ID] = choice!=="allow";
@@ -72,6 +72,6 @@
   window.addEventListener("storage",e=>{if(e.key===KEY)location.reload();});
   if(page==="calculadora"){
     const form=document.getElementById("form");if(form)form.addEventListener("submit",()=>{const before=document.querySelector("#cards article");queueMicrotask(()=>{const after=document.querySelector("#cards article");if(after&&after!==before&&!document.getElementById("erro")?.textContent){event("map_generated",form.querySelector('[name="modo"]:checked')?.value);}});},{capture:true});
-    document.addEventListener("click",e=>{if(!(e.target instanceof Element))return;const share=e.target.closest("#share-native,#share-wa,#share-fb,#share-copy");if(share){event("share_requested");return;}const b=e.target.closest("#cards button[data-k],#tabs button[data-k],#print-confirm");if(b){if(b.id==="print-confirm")event("print_requested");else event("interpretation_viewed",b.dataset.k);}});
+    document.addEventListener("click",e=>{if(!(e.target instanceof Element))return;const story=e.target.closest("#story-generate,#story-download,#story-share");if(story){event(story.id==="story-generate"?"story_requested":story.id==="story-download"?"story_download_requested":"story_share_requested");return;}const share=e.target.closest("#share-native,#share-wa,#share-fb,#share-copy");if(share){event("share_requested");return;}const b=e.target.closest("#cards button[data-k],#tabs button[data-k],#print-confirm");if(b){if(b.id==="print-confirm")event("print_requested");else event("interpretation_viewed",b.dataset.k);}});
   }
 })();
