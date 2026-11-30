@@ -288,7 +288,7 @@ export async function createStory(numbers,selected){
  const font=(size,family="Georgia",weight="400")=>ctx.font=weight+" "+size+"px "+family;
  const txt=(text,x,y,size,color=cream,family="Georgia",weight="400")=>{ctx.fillStyle=color;ctx.textAlign="center";ctx.textBaseline="middle";font(size,family,weight);ctx.fillText(text,x,y);};
  const wrap=(text,width,size,family="Georgia",weight="400")=>{font(size,family,weight);const rows=[];let row="";for(const w of text.split(" ")){const test=row?row+" "+w:w;if(row&&ctx.measureText(test).width>width){rows.push(row);row=w;}else row=test;}if(row)rows.push(row);return rows;};
- const block=(text,top,width,size,min,maxLines,color=cream,family="Georgia",weight="400",leading=1.27)=>{let rows=wrap(text,width,size,family,weight);while(rows.length>maxLines&&size>min){size-=2;rows=wrap(text,width,size,family,weight);}rows.forEach((r,i)=>txt(r,540,top+(i+.5)*size*leading,size,color,family,weight));return top+rows.length*size*leading;};
+ const block=(text,top,width,size,min,maxLines,color=cream,family="Georgia",weight="400",leading=1.27,maxHeight=Infinity)=>{let rows=wrap(text,width,size,family,weight);while((rows.length>maxLines||rows.length*size*leading>maxHeight)&&size>min){size-=2;rows=wrap(text,width,size,family,weight);}rows.forEach((r,i)=>txt(r,540,top+(i+.5)*size*leading,size,color,family,weight));return top+rows.length*size*leading;};
  const line=(x1,y1,x2,y2)=>{ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();};
  ctx.strokeStyle=gold;ctx.lineWidth=2;ctx.strokeRect(55,180,970,1560);ctx.strokeRect(68,193,944,1534);
  txt("NUMEROLOGIA CABALÍSTICA",540,258,28,gold,"sans-serif","600");
@@ -297,9 +297,9 @@ export async function createStory(numbers,selected){
  txt(content.label.toUpperCase()+" "+content.number,540,595,29,gold,"sans-serif","600");
  const titleEnd=block(content.title,632,800,66,48,2,cream);
  ctx.strokeStyle=gold;line(420,titleEnd+28,660,titleEnd+28);
- txt("“",540,titleEnd+81,88,gold);
- const phraseEnd=block(content.phrase,titleEnd+117,790,48,38,5,cream,"Georgia","400",1.32);
- block(content.strengths,Math.max(phraseEnd+34,1135),820,29,23,2,gold,"sans-serif","600");
+ txt("“",540,titleEnd+70,76,gold);
+ const phraseTop=titleEnd+102; const phraseEnd=block(content.phrase,phraseTop,800,48,28,5,cream,"Georgia","400",1.25,1125-phraseTop);
+ block(content.strengths,Math.max(phraseEnd+22,1160),820,29,23,2,gold,"sans-serif","600",1.25,77);
  ctx.strokeStyle=gold;line(175,1265,905,1265);
  txt("O que o seu mapa revela?",540,1312,40);
  txt("Descubra gratuitamente · Sem cadastro",540,1361,26,cream,"sans-serif");
