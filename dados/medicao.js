@@ -6,7 +6,7 @@
   const pages = {"":"calculadora","como-calcular-numerologia-cabalistica/":"guia","significado-dos-numeros/":"biblioteca","numero-de-motivacao/":"motivacao","numero-de-impressao/":"impressao","numero-de-expressao/":"expressao","numero-de-destino/":"destino","numero-de-missao/":"missao","agentes/":"agentes","privacidade/":"privacidade"};
   const path = location.pathname.startsWith(BASE) ? location.pathname.slice(BASE.length).replace(/index\.html$/,"") : null;
   if (path===null || !Object.hasOwn(pages,path)) return;
-  const page = pages[path], locationSafe = location.origin+BASE+path;
+  const page = pages[path], pdfCampaign = page==="calculadora" && location.search==="?utm_source=pdf&utm_medium=qr&utm_campaign=mapa_numerologico", locationSafe = location.origin+BASE+path+(pdfCampaign?"?utm_source=pdf&utm_medium=qr&utm_campaign=mapa_numerologico":"");
   let active = false, started = false, memorySeen = false, choice = null, pref = null;
   const allowed = new Set(["page_view","map_generated","interpretation_viewed","print_requested","calculation_viewed","library_viewed","agent_docs_viewed","guide_viewed","share_requested","story_requested","story_download_requested","story_share_requested"]);
   const groups = new Set(["todos","motivacao","impressao","expressao","destino","missao"]);
