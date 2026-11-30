@@ -83,7 +83,7 @@ function buildReport(){if(!state||$('erro').textContent){report.innerHTML='<h1>N
 if(settings.full){for(const k of ks){if(!perfis[k][d[k]])continue;h+=`<section class="print-section reading"><div class="print-label">Interpretação · ${esc(nomes[k])}</div><h2>${esc(nomes[k])} ${d[k]}</h2>${openDetails(perfilHTML(k))}</section>`;}}
 if(all){h+=`<section class="${settings.full?'print-section':'print-block'}"><div class="print-label">Ritmos e geometria</div><h2>Ano pessoal e sequências</h2>${a?`<h3>Ano pessoal ${a.a} — ${esc(themes[a.a][0])}</h3><p>Vigência: ${formatDate(a.from)} até a véspera de ${formatDate(a.until)}.</p>${settings.full?readTheme(a.a,'Reflexão autoral'):''}`:'<p>Ano pessoal não calculado: verifique nascimento e data consultada.</p>'}${p?`<h3>Sequências numéricas</h3>${settings.full?openDetails(drawRuns(p)):`<p>${esc(p.runs.map(s=>String(s.n).repeat(s.len)).join(', ')||'Nenhuma sequência identificada.')}</p>`}`:'<p>Geometria do nome não calculada.</p>'}${settings.full?openDetails(source('ano')+source('seq')):''}</section>`;}
 if(settings.memory){h+=`<section class="${settings.full?'print-section':'print-block'}"><div class="print-label">Transparência</div><h2>Memória de cálculo</h2><div class="stats">${$('stats').innerHTML}</div><h3>Valores por caractere</h3><div class="letters">${$('letters').innerHTML}</div><p class="hint">Dourado: vogais · Verde: consoantes · Cinza: outros.</p><h3>Etapas e reduções</h3><div class="calc">${$('calc').innerHTML}</div>${a?`<h3>Ano pessoal</h3><p>${digitSum(a.actual.d)} + ${digitSum(a.actual.m)} + ${digitSum(a.y)} = ${a.a0} → ${a.a}</p>`:''}${all?`<h3>Triângulo da vida</h3>${trianglePrint(p)}<p class="hint">Sequências consecutivas destacadas em dourado. A última célula é somente um resultado matemático.</p>`:''}</section>`;}
-report.innerHTML=h+'<p class="print-note">Leitura simbólica para reflexão. Interpretações e exemplos são adaptações autorais. Não constitui avaliação psicológica nem previsão garantida. Projeto independente, sem afiliação oficial à IHSA.</p>';}
+report.innerHTML=h+'<p class="print-note">Leitura simbólica para reflexão. Interpretações e exemplos são adaptações autorais. Não constitui avaliação psicológica nem previsão garantida. Projeto independente, sem afiliação oficial à IHSA.</p><p class="print-note">Calcule gratuitamente e compartilhe a ferramenta: <a href="https://erikasrcastro.github.io/numerologia-cabalistica/">https://erikasrcastro.github.io/numerologia-cabalistica/</a></p>';}
 $('imprimir').onclick=()=>{render($('nome').value,document.querySelector('[name=modo]:checked').value);if($('erro').textContent)return;dlg.showModal();};$('print-cancel').onclick=()=>dlg.close();$('print-confirm').onclick=()=>{settings={full:document.querySelector('[name=print-mode]:checked').value==='full',memory:$('print-memory').checked};dlg.close();buildReport();window.print();};window.addEventListener('beforeprint',buildReport);buildReport();
 })();
 
@@ -94,3 +94,13 @@ document.getElementById('tabs').addEventListener('keydown',e=>{
  if(e.key==='ArrowRight')next=(i+1)%tabs.length;else if(e.key==='ArrowLeft')next=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=tabs.length-1;else return;
  e.preventDefault();tab(tabs[next].dataset.k);tabs[next].focus();
 });
+
+// Voluntary referral: only the public canonical URL, never report inputs or results.
+(() => {
+ const url="https://erikasrcastro.github.io/numerologia-cabalistica/", title="Numerologia cabalística grátis", text="Descubra seu mapa numerológico gratuitamente, sem cadastro.";
+ const status=document.getElementById("share-status");
+ const copy=async()=>{try{await navigator.clipboard.writeText(url);status.textContent="Link copiado!";}catch(_){status.replaceChildren(document.createTextNode("Copie o link: "));const input=document.createElement("input");input.type="text";input.readOnly=true;input.value=url;input.setAttribute("aria-label","Link para compartilhar");status.appendChild(input);input.focus();input.select();}};
+ document.getElementById("share-copy").addEventListener("click",copy);
+ document.getElementById("share-native").addEventListener("click",async()=>{if(!navigator.share){await copy();return;}try{await navigator.share({title,text,url});status.textContent="Obrigado por indicar a ferramenta!";}catch(e){if(e.name!=="AbortError")await copy();}});
+ document.getElementById("print-dialog").addEventListener("close",()=>{status.textContent="";});
+})();

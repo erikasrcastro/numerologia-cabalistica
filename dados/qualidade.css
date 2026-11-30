@@ -13,3 +13,6 @@
 @media(max-width:380px){.shell.workbench{padding-inline:12px}.workbench .panel{padding:15px}.hero h1{font-size:clamp(32px,11vw,44px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 @media print{.skip-link{display:none!important}}
+
+/* Optional sharing in the existing print dialog; no additional content gate. */
+.print-share{padding:16px;margin:16px 0;border:1px solid #d9d0bf;border-radius:10px;background:#f7f1e4}.print-share h3{font-size:23px;color:#24463b;margin-bottom:8px}.print-share p{margin-bottom:8px}.print-share-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.print-share-actions .primary{grid-column:1/-1}.print-share-actions .secondary{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:7px;text-decoration:none;font:600 13px system-ui,sans-serif}.print-share input{max-width:100%;width:100%}#print-dialog{max-height:90dvh;overflow:auto}@media(max-width:360px){.print-share-actions{grid-template-columns:1fr}}
