@@ -9,3 +9,7 @@ Antes de validar a coleta no painel: desativar Medição otimizada do fluxo Web,
 A mensagem europeia do AdSense está publicada no painel conforme confirmação da responsável, mas seu script permanece suspenso até aprovação, integração e teste do consentimento de anúncios. A escolha de Analytics não autoriza publicidade.
 
 Referência: https://developers.google.com/tag-platform/security/guides/consent?consentmode=basic
+
+## Interface de consentimento
+
+Popup compacto e não bloqueante no primeiro acesso; escolhas equivalentes e explícitas, sem aceite pré-selecionado. Fechar equivale a recusar. A reabertura pelo controle de preferências usa diálogo modal nativo com foco no título. A preferência anterior permanece válida. O popup não ocupa espaço no fluxo da página e é ocultado na impressão. Eventos e configuração GA4 preservados.
