@@ -2,7 +2,7 @@
 
 # Numerologia Cabalística e Hermética
 
-**Mapa numerológico pessoal, com cálculos transparentes e interpretações em linguagem acessível.**
+**Mapa numerológico gratuito com interpretações aprofundadas, exemplos práticos e PDF. Sem cadastro e sem e-mail.**
 
 ![Versão](https://img.shields.io/badge/vers%C3%A3o-9-24463B)
 ![HTML](https://img.shields.io/badge/HTML-CSS-JavaScript-C7A56C)
@@ -20,7 +20,7 @@
 
 Uma aplicação web independente para estudo e consulta de Numerologia Cabalística e Hermética. A partir do nome de nascimento, da data de nascimento e da data de consulta, o sistema calcula indicadores numerológicos, apresenta suas interpretações e permite acompanhar a memória de cálculo.
 
-A proposta é combinar profundidade de leitura, simplicidade de uso e transparência matemática: não apenas mostrar o resultado, mas explicar como ele foi obtido.
+A proposta é combinar profundidade de leitura, simplicidade de uso e transparência matemática: não apenas mostrar o resultado, mas explicar como ele foi obtido. Todos os módulos disponíveis, suas interpretações e os relatórios em PDF são gratuitos e não exigem cadastro, login ou e-mail.
 
 ## Funcionalidades
 
